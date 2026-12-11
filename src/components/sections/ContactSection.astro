@@ -1,0 +1,46 @@
+---
+import type { Messages } from '../../i18n';
+import type { Locale } from '../../i18n/locales';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ContactChannels from '../contact/ContactChannels.astro';
+import ContactForm from '../contact/ContactForm.astro';
+interface Props {
+  text: Messages;
+  locale: Locale;
+}
+const { text, locale } = Astro.props;
+---
+
+<section class="section" id="contact">
+  <div class="wrap">
+    <SectionHeading {...text.contact} />
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <h3>{text.contact.write}</h3>
+        <p>{text.contact.choose}</p>
+        <ContactChannels {text} />
+      </div>
+      <ContactForm {text} {locale} />
+    </div>
+  </div>
+</section>
+<style>
+  .contact-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.16fr);
+    gap: 52px;
+    align-items: start;
+  }
+  .contact-copy h3 {
+    margin-bottom: 12px;
+  }
+  .contact-copy > p {
+    margin-bottom: 24px;
+  }
+  @media (max-width: 900px) {
+    .contact-grid {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 32px;
+    }
+  }
+</style>

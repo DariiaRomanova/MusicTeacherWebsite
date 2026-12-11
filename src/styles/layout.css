@@ -1,0 +1,178 @@
+.wrap {
+  width: min(1290px, calc(100% - 96px));
+  margin-inline: auto;
+  min-width: 0;
+}
+main {
+  position: relative;
+  isolation: isolate;
+}
+main > section {
+  position: relative;
+  z-index: 1;
+}
+.section {
+  isolation: isolate;
+  padding: 81px 0 96px;
+  --panel-gutter: max(24px, calc((100% - 1370px) / 2));
+  --panel-gap: 38px;
+}
+.section::before {
+  content: '';
+  position: absolute;
+  inset: var(--panel-gap) var(--panel-gutter);
+  border-radius: var(--panel-radius);
+  z-index: 0;
+  pointer-events: none;
+}
+.section > .wrap {
+  position: relative;
+  z-index: 1;
+}
+.section-head {
+  margin-bottom: 28px;
+}
+.section-head p {
+  font-size: 16px;
+  margin-top: 12px;
+}
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: #e4d7f0;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.eyebrow::before {
+  content: '';
+  width: 24px;
+  height: 1px;
+  background: var(--accent);
+  flex: none;
+}
+#lessons::before {
+  background: linear-gradient(130deg, #171323, #100e18);
+}
+#about::before {
+  background: linear-gradient(150deg, #151120, #100d18);
+}
+#pricing::before {
+  background: linear-gradient(140deg, #171223, #24192f);
+}
+#start::before {
+  background: linear-gradient(135deg, #12141c, #171323);
+}
+#faq::before {
+  background: linear-gradient(140deg, #171323, #100e18);
+}
+#contact::before {
+  background: linear-gradient(145deg, #171321, #24192f);
+}
+#lessons .section-head {
+  display: grid;
+  grid-template-columns: minmax(0, 480px) minmax(0, 1fr);
+  align-items: end;
+  column-gap: 28px;
+}
+#lessons .eyebrow {
+  grid-column: 1/-1;
+}
+#lessons .section-head p {
+  max-width: 400px;
+  border-left: 1px solid var(--border);
+  padding-left: 22px;
+  margin-bottom: 5px;
+}
+.sheet-surface {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: linear-gradient(155deg, #2c1f3a, #171321 62%);
+}
+.sheet-surface::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url('../assets/images/pathetique-decorative.png');
+  background-size: 100% auto;
+  background-repeat: repeat-y;
+  opacity: 0.065;
+  mask-image: linear-gradient(180deg, transparent, #000 20%, #000 85%, transparent);
+}
+.piano-keys > a,
+.piano-keys > details > summary {
+  position: relative;
+  color: var(--on);
+  background: linear-gradient(90deg, #ddd0ff 0%, #f5f5f8 24%, #f5f5f8 88%, #c9c4d2 100%);
+  border: 1px solid var(--border);
+  border-radius: 0 8px 8px 0;
+  box-shadow: inset -6px 0 #c4b5fd;
+}
+.piano-keys > a:not(:last-child)::after,
+.piano-keys > details:not(:last-child) > summary::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  bottom: -9px;
+  width: 22%;
+  height: 14px;
+  max-width: 100px;
+  background: linear-gradient(90deg, #100e18, #24192f);
+  border: 1px solid var(--line);
+  border-radius: 0 7px 7px 0;
+  box-shadow: inset -4px 0 #100e18;
+  z-index: 2;
+  pointer-events: none;
+}
+.piano-keys a:focus-visible,
+.piano-keys summary:focus-visible {
+  z-index: 3;
+  outline-color: var(--accent);
+}
+@media (hover: hover) and (pointer: fine) {
+  .piano-keys > a:hover,
+  .piano-keys > details > summary:hover {
+    background: linear-gradient(90deg, #c4b5fd, #ddd0ff 24%, #f5f5f8 88%, #c9c4d2);
+    text-decoration: none;
+  }
+}
+@media (max-width: 1100px) {
+  .wrap {
+    width: calc(100% - 64px);
+  }
+  .section {
+    padding: 93px 0 99px;
+    --panel-gutter: 12px;
+    --panel-gap: 32px;
+  }
+}
+@media (max-width: 900px) {
+  #lessons .section-head {
+    display: block;
+  }
+  #lessons .section-head p {
+    padding: 0;
+    border: 0;
+  }
+}
+@media (max-width: 767px) {
+  .wrap {
+    width: calc(100% - 48px);
+  }
+  .section {
+    padding: 78px 0 84px;
+    --panel-gutter: 6px;
+    --panel-gap: 26px;
+  }
+}
+@media (max-width: 350px) {
+  .wrap {
+    width: calc(100% - 32px);
+  }
+}

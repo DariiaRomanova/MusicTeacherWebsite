@@ -1,0 +1,98 @@
+---
+import type { Messages } from '../../i18n';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ActionLink from '../ui/ActionLink.astro';
+interface Props {
+  text: Messages;
+}
+const { text } = Astro.props;
+---
+
+<section class="section" id="start">
+  <div class="wrap">
+    <SectionHeading {...text.start} />
+    <ol class="steps">
+      {text.start.titles.map((title, i) => (
+        <li class="step" data-reveal>
+          <span class="num" aria-hidden="true">
+            {String(i + 1).padStart(2, '0')}
+          </span>
+          <h3>{title}</h3>
+          <p>{text.start.descriptions[i]}</p>
+        </li>
+      ))}
+    </ol>
+    <ActionLink>{text.cta.trial}</ActionLink>
+  </div>
+</section>
+<style>
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 26px;
+    list-style: none;
+    padding: 0;
+    margin: 20px 0 24px;
+  }
+  .step {
+    position: relative;
+  }
+  .step:not(:last-child)::after {
+    content: '→';
+    position: absolute;
+    right: 0;
+    top: 9px;
+    color: #b29ac9;
+  }
+  .num {
+    display: block;
+    font: 650 30px/1 var(--heading-font);
+    color: var(--accent);
+    margin-bottom: 8px;
+  }
+  h3 {
+    font-size: 17px;
+    padding-right: 18px;
+  }
+  p {
+    font-size: 14px;
+    margin-top: 8px;
+    max-width: 190px;
+  }
+  @media (max-width: 900px) {
+    .steps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 24px;
+    }
+    .step {
+      display: grid;
+      grid-template-columns: 44px minmax(0, 1fr);
+      column-gap: 16px;
+      row-gap: 6px;
+    }
+    .num {
+      grid-column: 1;
+      grid-row: 1/3;
+      line-height: 1.15;
+      margin: 0;
+    }
+    h3 {
+      grid-column: 2;
+      grid-row: 1;
+      padding: 0;
+      line-height: 1.35;
+    }
+    p {
+      grid-column: 2;
+      grid-row: 2;
+      margin: 0;
+      max-width: none;
+    }
+    .step:not(:last-child)::after {
+      content: none;
+    }
+    .wrap :global(.btn) {
+      width: 100%;
+    }
+  }
+</style>

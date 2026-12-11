@@ -1,0 +1,112 @@
+---
+import { Image } from 'astro:assets';
+import { media } from '../../data/media';
+import { site } from '../../data/site';
+import type { Messages } from '../../i18n';
+import type { Locale } from '../../i18n/locales';
+interface Props {
+  text: Messages;
+  locale: Locale;
+  format: 'home' | 'online';
+  index: number;
+}
+const { text, locale, format, index } = Astro.props;
+const currency = new Intl.NumberFormat(locale, {
+  style: 'currency',
+  currency: 'EUR',
+  maximumFractionDigits: 2,
+});
+---
+
+<article class="price" data-reveal>
+  <Image
+    src={media[format]}
+    alt=""
+    widths={[480, 768]}
+    sizes="(max-width:900px) 90vw, 45vw"
+    loading="lazy"
+  />
+  <div class="price-mask"></div>
+  <h3>{text.pricing.titles[index]}</h3>
+  <p>{text.pricing.descriptions[index]}</p>
+  <div class="price-val">
+    <strong>{currency.format(site.prices[format])}</strong>
+    <span>/ {text.pricing.duration}</span>
+  </div>
+  <div class="trial">
+    <small>{text.pricing.trial}</small>
+    <strong>{currency.format(site.prices[format] * site.trialDiscount)}</strong>
+  </div>
+</article>
+<style>
+  .price {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding: 24px 26px 56px;
+    border: 1px solid #7e6596;
+    border-radius: 14px;
+    background: #171223;
+  }
+  .price img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right;
+  }
+  .price-mask {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(90deg, #181222 8%, #181222ed 30%, #18122250 73%, #18122230),
+      linear-gradient(0deg, #181222 0%, transparent 85%);
+  }
+  h3 {
+    font-size: 21px;
+  }
+  .price > p {
+    margin-top: 8px;
+    font-size: 14px;
+  }
+  .price-val {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin: 18px 0 13px;
+    flex-wrap: wrap;
+  }
+  .price-val strong {
+    font: 650 48px/1 var(--heading-font);
+    letter-spacing: -0.04em;
+  }
+  .price-val span {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .trial {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .trial small {
+    font-size: 14px;
+    color: var(--muted);
+  }
+  .trial strong {
+    font-size: 21px;
+    border: 1px solid #a48bc0;
+    border-radius: 8px;
+    padding: 2px 11px;
+    background: #241934b5;
+  }
+  @media (max-width: 900px) {
+    .price {
+      padding-bottom: 24px;
+    }
+  }
+</style>

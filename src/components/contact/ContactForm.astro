@@ -1,0 +1,248 @@
+---
+import type { Messages } from '../../i18n';
+import type { Locale } from '../../i18n/locales';
+import { choices, limits } from '../../contracts/contact';
+import FormField from '../ui/FormField.astro';
+interface Props {
+  text: Messages;
+  locale: Locale;
+}
+const { text, locale } = Astro.props;
+const t = text.form;
+const enabled = import.meta.env.PUBLIC_CONTACT_ENABLED === 'true';
+---
+
+<form
+  class="form sheet-surface"
+  id="request"
+  data-locale={locale}
+  data-enabled={enabled}
+  data-messages={JSON.stringify(t.errors)}
+  data-submit={t.submit}
+  data-sending={t.sending}
+  data-retry={t.retry}
+  novalidate
+>
+  <h3>{t.title}</h3>
+  <p class="form-intro">{t.required}</p>
+  {!enabled && <p class="preview-notice">{t.preview}</p>}
+  <fieldset class="form-fields">
+    <FormField id="name" label={t.name} required error={t.errors.name}>
+      <input
+        id="name"
+        name="name"
+        required
+        maxlength={limits.name}
+        autocomplete="name"
+        aria-describedby="name-error"
+      />
+    </FormField>
+    <div class="field-row">
+      <FormField id="method" label={t.method} required>
+        <select id="method" name="method">
+          {choices.method.map((value, i) => (
+            <option {value}>{t.methods[i]}</option>
+          ))}
+        </select>
+      </FormField>
+      <FormField id="contact-value" label={t.contact} required error={t.errors.contact}>
+        <input
+          id="contact-value"
+          name="contact"
+          type="text"
+          required
+          maxlength={limits.contact}
+          aria-describedby="contact-value-error"
+          autocomplete="off"
+          placeholder="@username"
+        />
+      </FormField>
+    </div>
+    <FormField id="goal" label={t.goal}>
+      <select id="goal" name="goal">
+        {choices.goal.map((value, i) => (
+          <option {value}>{i === 0 ? t.optional : t.goals[i - 1]}</option>
+        ))}
+      </select>
+    </FormField>
+    <details id="more">
+      <summary>
+        {t.more}
+        <small>{t.optional}</small>
+      </summary>
+      <FormField id="service" label={t.service}>
+        <select id="service" name="service">
+          {choices.service.map((value, i) => (
+            <option {value}>{i === 0 ? t.undecided : text.lessons.titles[i - 1]}</option>
+          ))}
+        </select>
+      </FormField>
+      <FormField id="format" label={t.format}>
+        <select id="format" name="format">
+          {choices.format.map((value, i) => (
+            <option {value}>{i === 0 ? t.undecided : text.pricing.titles[i - 1]}</option>
+          ))}
+        </select>
+      </FormField>
+      <FormField id="audience" label={t.audience}>
+        <select id="audience" name="audience">
+          {choices.audience.map((value, i) => (
+            <option {value}>{i === 0 ? t.optional : t.audiences[i - 1]}</option>
+          ))}
+        </select>
+      </FormField>
+      <FormField id="language" label={t.language}>
+        <select id="language" name="language">
+          {choices.language.map((value, i) => (
+            <option {value}>{i === 0 ? t.optional : t.languages[i - 1]}</option>
+          ))}
+        </select>
+      </FormField>
+      <FormField id="message" label={t.message} error={t.errors.message}>
+        <textarea
+          id="message"
+          name="message"
+          maxlength={limits.message}
+          aria-describedby="message-error"
+        ></textarea>
+      </FormField>
+    </details>
+    <div class="honeypot" aria-hidden="true">
+      <label for="website">Website</label>
+      <input id="website" name="website" tabindex="-1" autocomplete="off" />
+    </div>
+  </fieldset>
+  <p class="privacy">
+    {t.privacy} <a href={`/${locale}/privacy/`}>{text.ui.privacy}</a>
+  </p>
+  <noscript>
+    <p>{t.noScript}</p>
+  </noscript>
+  <button class="btn primary" id="submit" type="submit" disabled>
+    {t.submit}
+  </button>
+  <p class="status" id="form-status" role="status" aria-live="polite" tabindex="-1" hidden></p>
+  <button class="btn secondary new-request" type="button" hidden>
+    {t.newRequest}
+  </button>
+</form>
+<style>
+  .form {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    min-width: 0;
+  }
+  h3 {
+    margin-bottom: 8px;
+  }
+  .form-intro {
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+  .form-fields {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+  }
+  .field-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+  .form details {
+    border-block: 1px solid var(--line);
+    margin: 8px 0 20px;
+  }
+  .form summary {
+    cursor: pointer;
+    min-height: 52px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    list-style: none;
+    padding: 12px 0;
+    font-size: 15px;
+    font-weight: 600;
+  }
+  .form summary::-webkit-details-marker {
+    display: none;
+  }
+  .form summary::after {
+    content: '+';
+  }
+  .form details[open] summary::after {
+    content: '−';
+  }
+  .form summary small {
+    font-size: 12px;
+    font-weight: 400;
+    color: var(--muted);
+    margin-left: auto;
+  }
+  .privacy {
+    font-size: 13px;
+    margin-bottom: 20px;
+  }
+  .privacy a {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+  .form .primary {
+    width: 100%;
+  }
+  .status {
+    border: 1px solid currentColor;
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 16px;
+    font-size: 14px;
+    color: var(--warning);
+    overflow-wrap: anywhere;
+  }
+  .status[data-state='sent'] {
+    color: var(--success);
+  }
+  .status[data-state='invalid'],
+  .status[data-state='failed'] {
+    color: var(--error);
+  }
+  .new-request {
+    margin-top: 12px;
+    width: 100%;
+  }
+  .honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .preview-notice {
+    font-size: 12px;
+    padding: 12px;
+    border-left: 2px solid var(--warning);
+    margin-bottom: 20px;
+  }
+  .form-fields:disabled {
+    opacity: 0.7;
+  }
+  @media (max-width: 900px) {
+    .field-row {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+  @media (max-width: 480px) {
+    .form {
+      padding: 20px 16px;
+    }
+    .form summary {
+      flex-wrap: wrap;
+    }
+    .form summary small {
+      margin-left: 0;
+    }
+  }
+</style>

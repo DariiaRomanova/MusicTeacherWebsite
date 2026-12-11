@@ -1,0 +1,110 @@
+<svg
+  class="contact-disc"
+  viewBox="0 0 112 112"
+  xmlns="http://www.w3.org/2000/svg"
+  aria-hidden="true"
+  focusable="false"
+>
+  <defs>
+    <radialGradient id="vinyl-surface" cx="32%" cy="24%" r="85%">
+      <stop stop-color="#352743" />
+      <stop offset=".55" stop-color="#171321" />
+      <stop offset="1" stop-color="#100E18" />
+    </radialGradient>
+    <linearGradient id="vinyl-rim" x1="10" y1="10" x2="98" y2="102" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDD0FF" />
+      <stop offset=".42" stop-color="#78658E" />
+      <stop offset="1" stop-color="#D397F2" />
+    </linearGradient>
+    <linearGradient id="vinyl-label" x1="35" y1="32" x2="77" y2="80" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#DDD0FF" />
+      <stop offset=".48" stop-color="#C4B5FD" />
+      <stop offset="1" stop-color="#D397F2" />
+    </linearGradient>
+    <linearGradient
+      id="vinyl-reflection"
+      x1="22"
+      y1="24"
+      x2="89"
+      y2="90"
+      gradientUnits="userSpaceOnUse"
+    >
+      <stop stop-color="#F5F5F8" stop-opacity=".22" />
+      <stop offset=".45" stop-color="#F5F5F8" stop-opacity="0" />
+      <stop offset=".72" stop-color="#D39AF4" stop-opacity=".04" />
+      <stop offset="1" stop-color="#D39AF4" stop-opacity=".18" />
+    </linearGradient>
+    <filter id="vinyl-shadow" x="-20%" y="-20%" width="140%" height="145%">
+      <feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#000000" flood-opacity=".45" />
+    </filter>
+  </defs>
+  <g filter="url(#vinyl-shadow)">
+    <circle
+      cx="56"
+      cy="56"
+      r="46"
+      fill="url(#vinyl-surface)"
+      stroke="url(#vinyl-rim)"
+      stroke-width="1.5"
+    />
+    <g fill="none" stroke="#78658E" stroke-width=".65" opacity=".55">
+      <circle cx="56" cy="56" r="41" />
+      <circle cx="56" cy="56" r="37" />
+      <circle cx="56" cy="56" r="33" />
+      <circle cx="56" cy="56" r="29" />
+    </g>
+    <path
+      d="M23 24a46 46 0 0 1 43-13L56 56Zm66 64a46 46 0 0 1-41 13l8-45Z"
+      fill="url(#vinyl-reflection)"
+    />
+    <path
+      d="M19 48a38 38 0 0 1 19-25M75 89a38 38 0 0 0 17-22"
+      fill="none"
+      stroke="#DDD0FF"
+      stroke-opacity=".4"
+      stroke-width="1.2"
+      stroke-linecap="round"
+    />
+    <circle cx="56" cy="56" r="23" fill="url(#vinyl-label)" />
+    <circle
+      cx="56"
+      cy="56"
+      r="20.5"
+      fill="none"
+      stroke="#F5F5F8"
+      stroke-opacity=".35"
+      stroke-width=".75"
+    />
+    <g
+      transform="translate(43 43) scale(1.08)"
+      fill="none"
+      stroke="#24192F"
+      stroke-width="1.9"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    >
+      <path d="M20.5 16v3.2a1.8 1.8 0 0 1-2 1.8A18.2 18.2 0 0 1 3 5.5a1.8 1.8 0 0 1 1.8-2H8l1.8 4.7-2 2a14 14 0 0 0 5.7 5.7l2-2 5 2.1Z" />
+    </g>
+  </g>
+  <g fill="none" stroke="#D39AF4" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M86 20V8l10 3v10M86 13l10 3" />
+    <ellipse
+      cx="83"
+      cy="21"
+      rx="3"
+      ry="2.2"
+      fill="#D39AF4"
+      stroke="none"
+      transform="rotate(-20 83 21)"
+    />
+    <ellipse
+      cx="93"
+      cy="22"
+      rx="3"
+      ry="2.2"
+      fill="#D39AF4"
+      stroke="none"
+      transform="rotate(-20 93 22)"
+    />
+  </g>
+</svg>

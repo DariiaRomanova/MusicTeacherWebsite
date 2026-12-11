@@ -1,0 +1,188 @@
+import type { Messages } from './en';
+
+export const es: Messages = {
+  name: 'Profesora de música',
+  meta: {
+    title: 'Clases de piano, canto y teoría musical en Valencia',
+    description:
+      'Clases particulares de piano clásico, teoría musical y canto para adultos y niños desde 4 años. A domicilio en Valencia y online. Primera clase a mitad de precio.',
+  },
+  nav: ['Clases', 'Sobre la profesora', 'Modalidades y precios', 'Contacto'],
+  ui: {
+    skip: 'Ir al contenido',
+    menu: 'Menú',
+    close: 'Cerrar',
+    language: 'Idioma de la web',
+    call: 'Llamar',
+    top: 'Volver arriba',
+    motion: 'Animaciones',
+    on: 'Sí',
+    off: 'No',
+    privacy: 'Privacidad',
+    legal: 'Aviso legal',
+    back: 'Volver a las clases',
+    notFound: 'Página no encontrada',
+    choose: 'Elige tu idioma',
+    neutral: 'Clases particulares de música · Valencia y online',
+  },
+  cta: {
+    trial: 'Solicitar una clase de prueba',
+    shortTrial: 'Clase de prueba −50 %',
+    consult: 'Consulta gratuita',
+    discuss: 'Consultar las clases',
+    question: '¿Más preguntas? Contacta',
+  },
+  hero: {
+    eyebrow: 'Clases particulares online y en Valencia',
+    title: 'Clases de piano,',
+    accent: 'canto y teoría musical',
+    subtitle: 'Para adultos y niños en Valencia',
+    description:
+      'Empieza desde cero o vuelve a la música. Clases individuales en tu domicilio y online, a tu ritmo y con la música que te gusta.',
+    languages: 'Idiomas de las clases:',
+    note: 'Primera clase completa a mitad de precio · Consulta gratuita de 15 minutos a distancia',
+    alt: 'Micrófono sobre las teclas de un piano con iluminación violeta',
+  },
+  lessons: {
+    eyebrow: '01 / Aprendizaje',
+    title: 'Encuentra tu camino musical',
+    intro: 'Para principiantes y estudiantes con experiencia, adultos y niños desde 4 años.',
+    titles: [
+      'Piano clásico',
+      'Teoría musical y solfeo',
+      'Canto pop y jazz',
+      'Preparación de actuaciones',
+    ],
+    descriptions: [
+      'Empieza a tocar, retoma el piano o sigue trabajando tus obras favoritas.',
+      'Comprende la notación, el ritmo y el oído musical, por separado o junto a la práctica.',
+      'Trabaja la voz, la expresividad musical y tus canciones favoritas.',
+      'Trabajo individual de una obra y preparación para interpretarla en público.',
+    ],
+  },
+  about: {
+    eyebrow: '02 / Presentación',
+    title: 'Sobre la profesora',
+    intro: 'Aprendizaje profesional y libertad creativa.',
+    education: 'Formación y experiencia',
+    biography: [
+      'Formación musical finalizada en Dnipró en 2014. Participación en concursos musicales ucranianos e internacionales.',
+      'Experiencia docente de canto y piano en una escuela de música de Dnipró y clases particulares con alumnos de 3 a 70 años en el pasado. Actualmente, clases desde los 4 años.',
+    ],
+    approach: 'Mi forma de enseñar',
+    principles: ['Atención individual', 'Disfrutar de la música', 'El repertorio que te gusta'],
+    details: [
+      'Tengo en cuenta tu nivel, intereses y objetivos.',
+      'La música es práctica y también creatividad.',
+      'Trabajamos con música que te inspira.',
+    ],
+    placeholder: 'Ilustración · foto de la profesora pendiente',
+  },
+  pricing: {
+    eyebrow: '03 / Condiciones',
+    title: 'Modalidades y precios',
+    intro:
+      'Elige la modalidad que mejor se adapte a ti. La primera clase completa cuesta la mitad.',
+    titles: ['A domicilio en Valencia', 'Online'],
+    descriptions: [
+      'Clases individuales en tu domicilio',
+      'Clases individuales desde cualquier país',
+    ],
+    duration: '60 minutos',
+    trial: 'Primera clase −50 %',
+    note: 'Clases de 30 o 45 minutos para niños y clases en grupo: precio a consultar. La consulta es opcional; una solicitud no reserva un horario.',
+  },
+  start: {
+    eyebrow: '04 / Primer paso',
+    title: 'Cómo empezar',
+    titles: ['Contacta', 'Hablemos de los detalles', 'Clase de prueba', 'Continúa'],
+    descriptions: [
+      'Escribe o envía una solicitud.',
+      'Comentamos objetivos, modalidad y horario.',
+      'Conoce la forma de aprender.',
+      'Si encaja contigo, acordamos las siguientes clases.',
+    ],
+  },
+  faq: {
+    eyebrow: '05 / Preguntas',
+    title: 'Preguntas frecuentes',
+    questions: [
+      '¿Puedo empezar sin experiencia?',
+      '¿Puedo retomar la música tras una pausa?',
+      '¿En qué idiomas se imparten las clases?',
+    ],
+    answers: [
+      'Sí. Las clases también están pensadas para adultos y niños que empiezan desde cero.',
+      'Sí. Hablaremos individualmente de tus objetivos y tu nivel actual.',
+      'En ruso, ucraniano e inglés. El español es un idioma de la web, no de las clases.',
+    ],
+  },
+  contact: {
+    eyebrow: '06 / Contacto',
+    title: 'Empecemos con una conversación',
+    intro:
+      'Solicita una clase de prueba o comenta tus objetivos en una consulta gratuita de 15 minutos a distancia.',
+    write: 'Escribe a la profesora',
+    choose: 'Elige cómo prefieres contactar.',
+    panel: '¡Vamos a conocernos!',
+    open: 'Contactar con la profesora',
+    close: 'Cerrar opciones de contacto',
+    formLink: 'Enviar una solicitud',
+  },
+  form: {
+    title: 'Enviar una solicitud',
+    required: '* Campos obligatorios',
+    name: 'Tu nombre',
+    method: 'Medio de contacto',
+    contact: 'Tu contacto',
+    goal: 'Motivo de la consulta',
+    more: 'Información adicional',
+    optional: 'Opcional',
+    undecided: 'Aún no lo sé',
+    service: 'Disciplina',
+    format: 'Modalidad',
+    audience: '¿Para quién?',
+    language: 'Idioma de comunicación',
+    message: 'Mensaje',
+    methods: ['Telegram', 'Teléfono', 'Email'],
+    goals: ['Clase de prueba', 'Consulta gratuita', 'Otra pregunta'],
+    audiences: ['Para mí', 'Para un niño', 'Otra persona'],
+    languages: ['Ruso', 'Ucraniano', 'Inglés'],
+    submit: 'Enviar solicitud',
+    sending: 'Enviando…',
+    retry: 'Consultar / reintentar esta solicitud',
+    newRequest: 'Iniciar una nueva solicitud',
+    privacy:
+      'Los datos se utilizan para responder a esta consulta y se envían a la profesora mediante Telegram. No incluyas información sensible ni datos personales de un menor.',
+    preview:
+      'Vista previa privada: la información final sobre protección de datos está pendiente de aprobación. El envío está desactivado hasta que la propietaria complete la configuración.',
+    noScript: 'El formulario necesita JavaScript. También puedes usar Telegram, WhatsApp o llamar.',
+    errors: {
+      name: 'Introduce un nombre de hasta 100 caracteres.',
+      contact: 'Revisa tus datos de contacto (hasta 254 caracteres).',
+      message: 'No uses más de 1000 caracteres.',
+      invalid: 'Revisa los campos indicados.',
+      sending: 'Enviando la solicitud. Espera un momento.',
+      sent: 'Telegram ha confirmado la recepción. No es una confirmación de reserva.',
+      failed:
+        'No se pudo enviar. Los datos se conservan en esta pestaña. Reintenta o contacta directamente.',
+      offline: 'Parece que no hay conexión. Tus datos permanecen en esta pestaña.',
+      unknown:
+        'No se ha podido confirmar la entrega. Consulta esta misma solicitud o contacta directamente; evita duplicarla.',
+      rate_limited: 'Demasiadas solicitudes. Inténtalo más tarde o contacta directamente.',
+      unavailable: 'El envío aún no está configurado. Usa Telegram, WhatsApp o llama.',
+      conflict:
+        'Esta solicitud ya se procesó con otros datos. Consulta su estado o inicia expresamente una nueva.',
+      expired:
+        'La clave ha caducado. Si la entrega era incierta, contacta directamente antes de enviar otra solicitud.',
+    },
+  },
+  legal: {
+    draft: 'Vista previa — información legal incompleta',
+    privacyTitle: 'Información de privacidad',
+    legalTitle: 'Aviso legal',
+    body: 'Antes de publicar deben revisarse y completarse la identidad legal de la titular, la base jurídica, los plazos de conservación, los destinatarios y las posibles transferencias internacionales. Esta página no es una política definitiva. No hay analítica ni suscripciones comerciales conectadas.',
+    technical:
+      'El formulario envía las consultas a la profesora mediante Telegram. Los registros técnicos contienen un identificador, una huella protegida, el estado y las fechas, no el texto de la consulta. El servicio está desactivado hasta completar la configuración.',
+  },
+};

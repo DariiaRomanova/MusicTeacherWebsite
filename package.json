@@ -1,0 +1,48 @@
+{
+  "name": "music-teacher-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.25.0",
+  "engines": {
+    "node": ">=24.22.3 <25",
+    "pnpm": ">=11.25.0 <12"
+  },
+  "scripts": {
+    "dev": "astro dev --host 127.0.0.1",
+    "typecheck": "astro check && tsc --noEmit",
+    "build": "pnpm run typecheck && astro build",
+    "preview": "astro preview --host 127.0.0.1",
+    "lint": "eslint . --max-warnings 0",
+    "lint:fix": "eslint . --fix --max-warnings 0",
+    "format": "prettier . --write",
+    "format:check": "prettier . --check",
+    "test": "pnpm run build && pnpm run test:unit && pnpm run test:seo && pnpm run test:smoke",
+    "check": "pnpm run lint && pnpm run format:check && pnpm run test",
+    "test:unit": "node --test tests/contact.test.mjs tests/data.test.mjs",
+    "test:smoke": "node --test tests/smoke.test.mjs",
+    "test:browser": "playwright test",
+    "check:all": "pnpm run check && pnpm run test:browser",
+    "test:seo": "node --test tests/seo.test.mjs"
+  },
+  "dependencies": {
+    "@netlify/blobs": "11.1.13",
+    "@netlify/functions": "7.0.0",
+    "astro": "7.5.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.0",
+    "@types/node": "24.19.5",
+    "eslint": "10.16.0",
+    "eslint-config-prettier": "10.2.0",
+    "eslint-plugin-astro": "3.2.3",
+    "globals": "17.15.0",
+    "prettier": "3.10.2",
+    "prettier-plugin-astro": "1.1.2",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.75.0"
+  }
+}

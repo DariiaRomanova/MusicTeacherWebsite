@@ -1,0 +1,103 @@
+---
+import { Image } from 'astro:assets';
+import { media } from '../../data/media';
+import type { services } from '../../data/site';
+interface Props {
+  id: (typeof services)[number];
+  index: number;
+  title: string;
+  description: string;
+  action: string;
+}
+const { id, index, title, description, action } = Astro.props;
+---
+
+<article class="service" data-reveal>
+  <Image
+    src={media[id]}
+    alt=""
+    widths={[360, 600]}
+    sizes="(max-width:767px) calc(100vw - 48px), (max-width:1100px) 45vw, 300px"
+    loading="lazy"
+    quality={80}
+  />
+  <div class="art-mask"></div>
+  <span class="num">{String(index + 1).padStart(2, '0')}</span>
+  <h3>{title}</h3>
+  <p>{description}</p>
+  <a class="link" href="#contact" data-service={id}>
+    {action}
+  </a>
+</article>
+<style>
+  .service {
+    isolation: isolate;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    min-height: 335px;
+    padding: 24px 20px 18px;
+    border: 1px solid #6c4a805e;
+    border-radius: 14px;
+    background: #151120;
+    transition:
+      box-shadow 0.22s,
+      border-color 0.22s;
+  }
+  .service img {
+    position: absolute;
+    z-index: -2;
+    top: 0;
+    right: 0;
+    height: 66%;
+    width: 100%;
+    object-fit: cover;
+    object-position: right top;
+    transition: transform 0.45s var(--ease);
+  }
+  .art-mask {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      180deg,
+      #15112018 0%,
+      #15112058 10%,
+      #151120d1 20%,
+      #151120ee 36%,
+      #151120fa 58%,
+      #151120 100%
+    );
+    pointer-events: none;
+  }
+  .num {
+    font: 600 34px/1 var(--heading-font);
+    margin-bottom: 26px;
+  }
+  h3 {
+    font-size: 19px;
+    text-transform: uppercase;
+  }
+  p {
+    font-size: 15px;
+    margin: 16px 0 12px;
+  }
+  .link {
+    margin-top: auto;
+    color: var(--text);
+    font-size: 13px;
+  }
+  .service:focus-within {
+    border-color: var(--accent);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .service:hover {
+      border-color: var(--accent);
+      box-shadow: 0 8px 26px #a45ae82a;
+    }
+    .service:hover img {
+      transform: scale(1.025);
+    }
+  }
+</style>

@@ -1,0 +1,96 @@
+---
+import staff from '../../assets/decorative/faq-staff.svg';
+import type { Messages } from '../../i18n';
+import SectionHeading from '../ui/SectionHeading.astro';
+interface Props {
+  text: Messages;
+}
+const { text } = Astro.props;
+---
+
+<section class="section faq" id="faq">
+  <div class="wrap">
+    <SectionHeading {...text.faq} />
+    <div class="faq-list piano-keys">
+      {text.faq.questions.map((q, i) => (
+        <details>
+          <summary>{q}</summary>
+          <p>{text.faq.answers[i]}</p>
+        </details>
+      ))}
+    </div>
+    <img class="faq-art" src={staff.src} alt="" width="480" height="250" loading="lazy" />
+    <a class="link" href="#contact">
+      {text.cta.question}
+    </a>
+  </div>
+</section>
+<style>
+  .wrap {
+    display: grid;
+    grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+    column-gap: 32px;
+  }
+  .wrap :global(.section-head) {
+    grid-column: 1/-1;
+  }
+  .faq-list {
+    grid-column: 1;
+  }
+  .faq-list details {
+    margin-bottom: 6px;
+  }
+  .faq-list summary {
+    font-size: 16px;
+    min-height: 64px;
+    padding: 12px 20px;
+    gap: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 600;
+    list-style: none;
+    cursor: pointer;
+  }
+  .faq-list summary::-webkit-details-marker {
+    display: none;
+  }
+  .faq-list summary::after {
+    content: '+';
+    font-size: 26px;
+    line-height: 1;
+  }
+  .faq-list details[open] summary::after {
+    content: '−';
+  }
+  .faq-list p {
+    padding: 16px 14px;
+    font-size: 15px;
+  }
+  .faq-art {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: center;
+    width: calc(100% + 48px);
+    margin-left: -32px;
+    height: auto;
+    pointer-events: none;
+  }
+  .link {
+    grid-column: 1;
+    margin-top: 8px;
+  }
+  @media (min-width: 1101px) {
+    .faq-art {
+      width: calc(100% + 72px);
+    }
+  }
+  @media (max-width: 767px) {
+    .wrap {
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .faq-art {
+      display: none;
+    }
+  }
+</style>

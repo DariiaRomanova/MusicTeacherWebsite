@@ -1,0 +1,37 @@
+---
+import type { Messages } from '../i18n';
+import type { Locale } from '../i18n/locales';
+import SiteHeader from './layout/SiteHeader.astro';
+import SiteFooter from './layout/SiteFooter.astro';
+import HeroSection from './sections/HeroSection.astro';
+import LessonsSection from './sections/LessonsSection.astro';
+import AboutSection from './sections/AboutSection.astro';
+import PricingSection from './sections/PricingSection.astro';
+import StartSection from './sections/StartSection.astro';
+import FAQSection from './sections/FAQSection.astro';
+import ContactSection from './sections/ContactSection.astro';
+import FloatingContact from './contact/FloatingContact.astro';
+import MusicalBackground from './decorative/MusicalBackground.astro';
+interface Props {
+  text: Messages;
+  locale: Locale;
+}
+const { text, locale } = Astro.props;
+---
+
+<SiteHeader {text} {locale} />
+<main>
+  <MusicalBackground />
+  <HeroSection {text} />
+  <LessonsSection {text} />
+  <AboutSection {text} />
+  <PricingSection {text} {locale} />
+  <StartSection {text} />
+  <FAQSection {text} />
+  <ContactSection {text} {locale} />
+</main>
+<SiteFooter {text} {locale} />
+<FloatingContact {text} />
+<script>
+  import '../scripts/main';
+</script>

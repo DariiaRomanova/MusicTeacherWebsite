@@ -1,0 +1,128 @@
+---
+import type { Messages } from '../../i18n';
+import ContactChannels from './ContactChannels.astro';
+import VinylArtwork from '../decorative/VinylArtwork.astro';
+interface Props {
+  text: Messages;
+}
+const { text } = Astro.props;
+---
+
+<aside class="floating-contact" aria-label={text.contact.open} hidden>
+  <button
+    class="floating-contact-trigger"
+    type="button"
+    aria-label={text.contact.open}
+    title={text.contact.open}
+    aria-expanded="false"
+    aria-controls="floating-contact-panel"
+    data-open={text.contact.open}
+    data-close={text.contact.close}
+  >
+    <VinylArtwork />
+  </button>
+  <div
+    class="floating-contact-panel sheet-surface"
+    id="floating-contact-panel"
+    role="region"
+    aria-labelledby="floating-contact-title"
+    hidden
+  >
+    <h2 id="floating-contact-title">{text.contact.panel}</h2>
+    <p>{text.contact.choose}</p>
+    <ContactChannels {text} compact />
+    <div class="piano-keys">
+      <a href="#contact" class="form-shortcut">
+        {text.contact.formLink}
+      </a>
+    </div>
+  </div>
+</aside>
+<style>
+  .floating-contact {
+    position: fixed;
+    right: max(24px, env(safe-area-inset-right));
+    bottom: max(24px, env(safe-area-inset-bottom));
+    z-index: 18;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+    max-width: calc(100% - 48px);
+  }
+  .floating-contact-trigger {
+    position: relative;
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 112px;
+    height: 112px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--text);
+  }
+  .floating-contact-trigger :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  .floating-contact-trigger[aria-expanded='true'] {
+    filter: drop-shadow(0 0 8px #dc8aff55);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .floating-contact-trigger:hover {
+      filter: drop-shadow(0 0 8px #dc8aff55);
+    }
+  }
+  .floating-contact-panel {
+    order: -1;
+    width: 320px;
+    max-width: 100%;
+    max-height: calc(100dvh - 160px - env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 20px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    box-shadow: 0 8px 24px #0005;
+  }
+  .floating-contact-panel h2 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin-bottom: 8px;
+  }
+  .floating-contact-panel p {
+    font-size: 14px;
+    margin-bottom: 16px;
+  }
+  .form-shortcut {
+    display: flex;
+    align-items: center;
+    min-height: 52px;
+    padding: 10px 20px;
+    margin-top: 6px;
+    font-size: 15px;
+    font-weight: 700;
+  }
+  @media (max-width: 767px) {
+    .floating-contact {
+      right: max(16px, env(safe-area-inset-right));
+      bottom: max(16px, env(safe-area-inset-bottom));
+      max-width: calc(100% - 32px);
+    }
+    .floating-contact-trigger {
+      width: 90px;
+      height: 90px;
+    }
+    .floating-contact-panel {
+      padding: 16px;
+      max-height: calc(100dvh - 134px - env(safe-area-inset-bottom));
+    }
+    body:has(#request :is(input, textarea, select):focus) .floating-contact:not(:focus-within) {
+      visibility: hidden;
+    }
+  }
+</style>

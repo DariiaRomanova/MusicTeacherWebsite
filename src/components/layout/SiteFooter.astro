@@ -1,0 +1,114 @@
+---
+import { anchors } from '../../i18n';
+import type { Messages } from '../../i18n';
+import type { Locale } from '../../i18n/locales';
+import { site } from '../../data/site';
+interface Props {
+  text: Messages;
+  locale: Locale;
+}
+const { text, locale } = Astro.props;
+---
+
+<footer class="footer" id="footer">
+  <div class="wrap">
+    <div class="foot-top">
+      <div data-reveal>
+        <a class="brand" href="#home">
+          <span aria-hidden="true">♫</span> {text.name}
+        </a>
+        <p>{text.ui.neutral}</p>
+        <a href={site.telephone}>{site.phone}</a>
+      </div>
+      <nav aria-label={text.ui.menu}>
+        {anchors.map((anchor, i) => (
+          <a href={`#${anchor}`}>{text.nav[i]}</a>
+        ))}
+        <a href={`/${locale}/privacy/`}>{text.ui.privacy}</a>
+        <a href={`/${locale}/legal-notice/`}>{text.ui.legal}</a>
+      </nav>
+    </div>
+    <div class="foot-bottom">
+      <span>Русский · Українська · English · Español</span>
+      <button
+        type="button"
+        class="motion-toggle"
+        aria-pressed="false"
+        data-on={text.ui.on}
+        data-off={text.ui.off}
+        hidden
+      >
+        {text.ui.motion}: <span>{text.ui.on}</span>
+      </button>
+      <a href="#top">{text.ui.top}</a>
+    </div>
+  </div>
+</footer>
+<style>
+  .footer {
+    border-top: 1px solid var(--line);
+    padding: 40px 0 24px;
+    background: #0d0b13;
+    font-size: 14px;
+  }
+  .brand {
+    display: inline-flex;
+    gap: 8px;
+    align-items: center;
+    font-weight: 700;
+    margin-bottom: 12px;
+  }
+  .brand span {
+    color: var(--accent);
+    font-size: 25px;
+  }
+  .foot-top {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 32px;
+  }
+  .foot-top nav {
+    display: flex;
+    gap: 8px 20px;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-content: start;
+  }
+  .footer a,
+  .footer button {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .foot-bottom {
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .motion-toggle {
+    background: transparent;
+    color: inherit;
+    border: 0;
+    text-decoration: underline;
+    padding: 8px;
+    gap: 5px;
+  }
+  @media (max-width: 767px) {
+    .foot-top {
+      grid-template-columns: 1fr;
+    }
+    .foot-top nav {
+      justify-content: flex-start;
+    }
+    .foot-bottom {
+      flex-wrap: wrap;
+      padding-right: 74px;
+    }
+  }
+</style>

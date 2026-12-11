@@ -1,0 +1,161 @@
+{
+  "retrieved": "2026-12-10",
+  "reference": "docs/reference/EDITORIAL_PULSE.html",
+  "referenceSha256": "3007399b7f8ed43df091d8c2f26f922dc83219d8ad07a7c0d4413c4816888cb4",
+  "fontURLs": [
+    {
+      "file": "src/assets/fonts/manrope-cyrillic-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggqxSuXd.woff2"
+    },
+    {
+      "file": "src/assets/fonts/manrope-cyrillic.woff2",
+      "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggOxSuXd.woff2"
+    },
+    {
+      "file": "src/assets/fonts/manrope-latin-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggmxSuXd.woff2"
+    },
+    {
+      "file": "src/assets/fonts/manrope-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/manrope/v23/xn7gYHE41ni1AdIRggexSg.woff2"
+    },
+    {
+      "file": "src/assets/fonts/montserrat-cyrillic-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459WRhyzbi.woff2"
+    },
+    {
+      "file": "src/assets/fonts/montserrat-cyrillic.woff2",
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459W1hyzbi.woff2"
+    },
+    {
+      "file": "src/assets/fonts/montserrat-latin-ext.woff2",
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wdhyzbi.woff2"
+    },
+    {
+      "file": "src/assets/fonts/montserrat-latin.woff2",
+      "url": "https://fonts.gstatic.com/s/montserrat/v31/JTUSjIg1_i6t8kCHKm459Wlhyw.woff2"
+    }
+  ],
+  "files": [
+    {
+      "path": "src/assets/images/contact-vinyl.webp",
+      "bytes": 514570,
+      "sha256": "b5723c19b2054a8923cf9db26dfd19537b5f84a78ab9f9fb179f73a3d6f866d2"
+    },
+    {
+      "path": "src/assets/images/hero-microphone-piano.webp",
+      "bytes": 135980,
+      "sha256": "41fbc4334b6a790577c5bbc33bd5ea08244435ee31766f42f1f7446fe4b31c22"
+    },
+    {
+      "path": "src/assets/images/online.webp",
+      "bytes": 359516,
+      "sha256": "f3584d61c761e17da9f23ca78a06c20ccd17bdab791417b21992080165b5a514"
+    },
+    {
+      "path": "src/assets/images/pathetique-decorative.png",
+      "bytes": 13510,
+      "sha256": "17b016d4a77eebf15c595441e7e59173db3f016299e8fbd52e60fc10ac26d0d7"
+    },
+    {
+      "path": "src/assets/images/performance.webp",
+      "bytes": 114836,
+      "sha256": "4f112b6a233301c7247a428b4d5ae469ceb84dfb3c03d14bba36904e1090a173"
+    },
+    {
+      "path": "src/assets/images/piano.webp",
+      "bytes": 116216,
+      "sha256": "c3eefac86d4a6b1b42be6c12549f1fb7e12dc6dd7365667c3c8c395baee7a45e"
+    },
+    {
+      "path": "src/assets/images/teacher-placeholder.webp",
+      "bytes": 145784,
+      "sha256": "e3f8fce20360f0658ce39504a658e0d099d7984f27052b28ebb8f9c9bb4b822c"
+    },
+    {
+      "path": "src/assets/images/theory.webp",
+      "bytes": 202600,
+      "sha256": "f30629fea1e02950df775ef44552961a0b72a3d33b4dc1163f9fffb0c5ffb229"
+    },
+    {
+      "path": "src/assets/images/valencia.webp",
+      "bytes": 418528,
+      "sha256": "c0201366ea5fa7d934b05e6fbe83283843ba6db639396c0aeee859e4ee44b04d"
+    },
+    {
+      "path": "src/assets/images/vocal.webp",
+      "bytes": 133328,
+      "sha256": "1a96e272844cd49e104c90e343a3abef801d6442d8b25f514320226c91a20f27"
+    },
+    {
+      "path": "src/assets/decorative/faq-staff.svg",
+      "bytes": 3156,
+      "sha256": "34d35051d793b613ad9d289b5e2f5a06a7097c4716dc2b735155f684eb642127"
+    },
+    {
+      "path": "src/assets/decorative/flow-desktop.svg",
+      "bytes": 21675,
+      "sha256": "5f734d3c3e1326e9ea489e60291359c68a0946175b353e7d3fcd7b17ca602577"
+    },
+    {
+      "path": "src/assets/decorative/flow-mobile.svg",
+      "bytes": 21376,
+      "sha256": "419ab35445400acd884066abc99f3778af9f64a9ed0ef294e74fdd9e81bf6a37"
+    },
+    {
+      "path": "src/assets/fonts/manrope-cyrillic-ext.woff2",
+      "bytes": 2588,
+      "sha256": "3c09135e88bbfcd848e99be137710afbb615a8d9a73c5c48e6cb0245a162af1d"
+    },
+    {
+      "path": "src/assets/fonts/manrope-cyrillic.woff2",
+      "bytes": 14352,
+      "sha256": "447c49583b1b735cc6f566151db1d24354cec41076c55dd98455cfbde9e806c1"
+    },
+    {
+      "path": "src/assets/fonts/manrope-latin-ext.woff2",
+      "bytes": 15160,
+      "sha256": "2f7335119075b2079f1d882530bbc18728461612bf90743203d73a74a48f4d9b"
+    },
+    {
+      "path": "src/assets/fonts/manrope-latin.woff2",
+      "bytes": 24532,
+      "sha256": "8c2def024c1bf31aacf3624ae3c4d701269b4ec3dc765c04830839f0d36b2d9e"
+    },
+    {
+      "path": "src/assets/fonts/Manrope-OFL.txt",
+      "bytes": 4387,
+      "sha256": "58172e0c0fac2cda8a37b348164bb55e44b0e69051e557e92b1d3f6910141f7b"
+    },
+    {
+      "path": "src/assets/fonts/montserrat-cyrillic-ext.woff2",
+      "bytes": 26368,
+      "sha256": "0f7f5f2fbb4eae126790fe6f01659ab3ee0806e8038a941908e893020569f51a"
+    },
+    {
+      "path": "src/assets/fonts/montserrat-cyrillic.woff2",
+      "bytes": 23828,
+      "sha256": "a187b077090fe8ae3fd2d7496aabbeae604819c718a282e0afc92df72b450766"
+    },
+    {
+      "path": "src/assets/fonts/montserrat-latin-ext.woff2",
+      "bytes": 70688,
+      "sha256": "54d9a78b7ff60b689ad9f3017ffac8547b5d871afec733f6c1c3ae36577ee504"
+    },
+    {
+      "path": "src/assets/fonts/montserrat-latin.woff2",
+      "bytes": 37956,
+      "sha256": "06b16db7a969135d48d38c49183be7fb88d4452e2a3011957c7851941f4e4879"
+    },
+    {
+      "path": "src/assets/fonts/Montserrat-OFL.txt",
+      "bytes": 4400,
+      "sha256": "8b7141c03fa4f8d44e6345d5d4931709290f0f67875e452e95ac1fd3a027802e"
+    },
+    {
+      "path": "src/assets/fonts/NotoMusic-OFL.txt",
+      "bytes": 4381,
+      "sha256": "1679cb60544990b4c2445320c6d5298e4bb0c08ff00dbb5a526f3793fdaa1e6f"
+    }
+  ]
+}

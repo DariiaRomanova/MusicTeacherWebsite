@@ -1,0 +1,22 @@
+---
+import { supportedLocales } from '../../i18n/locales';
+import type { Locale } from '../../i18n/locales';
+import { messages } from '../../i18n';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import LandingPage from '../../components/LandingPage.astro';
+export function getStaticPaths() {
+  return supportedLocales.map((locale) => ({ params: { locale } }));
+}
+const locale = Astro.params.locale as Locale;
+const text = messages[locale];
+---
+
+<BaseLayout
+  lang={locale}
+  title={text.meta.title}
+  description={text.meta.description}
+  path={`/${locale}/`}
+  landing
+>
+  <LandingPage {locale} {text} />
+</BaseLayout>

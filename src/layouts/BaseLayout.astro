@@ -1,0 +1,57 @@
+---
+import type { Locale } from '../i18n/locales';
+import { supportedLocales } from '../i18n/locales';
+import { siteUrl, indexingEnabled } from '../data/seo';
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  lang: Locale;
+  description?: string;
+  path?: string;
+  landing?: boolean;
+}
+
+const { title, lang, description = '', path = '/', landing = false } = Astro.props;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="robots"
+      content={indexingEnabled && landing ? 'index, follow' : 'noindex, nofollow'}
+    />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#100E18" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    {siteUrl && <link rel="canonical" href={`${siteUrl}${path}`} />}
+    {siteUrl && landing && (
+      <>
+        {supportedLocales.map((locale) => (
+          <link rel="alternate" hreflang={locale} href={`${siteUrl}/${locale}/`} />
+        ))}
+        <link rel="alternate" hreflang="x-default" href={`${siteUrl}/`} />
+      </>
+    )}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta
+      property="og:locale"
+      content={{ es: 'es_ES', en: 'en_GB', ru: 'ru_RU', uk: 'uk_UA' }[lang]}
+    />
+    {siteUrl && (
+      <>
+        <meta property="og:url" content={`${siteUrl}${path}`} />
+        <meta property="og:image" content={`${siteUrl}/social-card.webp`} />
+      </>
+    )}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

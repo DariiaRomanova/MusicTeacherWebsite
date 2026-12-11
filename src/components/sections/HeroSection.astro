@@ -1,0 +1,205 @@
+---
+import { Image } from 'astro:assets';
+import { media } from '../../data/media';
+import type { Messages } from '../../i18n';
+import ActionLink from '../ui/ActionLink.astro';
+interface Props {
+  text: Messages;
+}
+const { text } = Astro.props;
+---
+
+<section class="hero" id="home" aria-labelledby="hero-title" tabindex="-1">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <div class="eyebrow" data-reveal>
+        {text.hero.eyebrow}
+      </div>
+      <h1 id="hero-title" data-reveal>
+        <span>{text.hero.title}</span>
+        <span class="accent">{text.hero.accent}</span>
+      </h1>
+      <p class="hero-sub" data-reveal>
+        {text.hero.subtitle}
+      </p>
+      <p class="hero-desc" data-reveal>
+        {text.hero.description}
+      </p>
+      <p class="langs" data-reveal>
+        <b>{text.hero.languages}</b> Русский · Українська · English
+      </p>
+      <div class="cta-row">
+        <ActionLink>{text.cta.shortTrial}</ActionLink>
+        <ActionLink goal="consultation" secondary>
+          {text.cta.consult}
+        </ActionLink>
+      </div>
+      <p class="cta-note">{text.hero.note}</p>
+    </div>
+    <div class="hero-media" data-reveal>
+      <Image
+        src={media.hero}
+        alt={text.hero.alt}
+        widths={[480, 768, 1024, 1440, 1672]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+        quality={82}
+      />
+    </div>
+  </div>
+</section>
+<style>
+  .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: #100e18;
+    border-radius: 0 0 14px 14px;
+  }
+  .hero-grid {
+    position: relative;
+    min-height: 840px;
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 2;
+    width: min(52%, 640px);
+    padding: 32px 0 112px;
+    overflow-wrap: break-word;
+  }
+  h1 {
+    font-size: clamp(42px, 3.55vw, 51px);
+    line-height: 1.09;
+  }
+  h1 span {
+    display: block;
+  }
+  .accent {
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-family: var(--heading-font);
+    text-transform: uppercase;
+    font-size: clamp(23px, 2.4vw, 34px);
+    line-height: 1.16;
+    color: var(--text);
+    margin-top: 22px;
+  }
+  .hero-desc {
+    font-size: 17px;
+    margin-top: 22px;
+    max-width: 455px;
+  }
+  .langs {
+    font-size: 14px;
+    margin: 20px 0 22px;
+  }
+  .langs b {
+    color: var(--text);
+    font-weight: 600;
+  }
+  .cta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .cta-note {
+    font-size: 13px;
+    margin-top: 16px;
+    max-width: 510px;
+  }
+  .hero-media {
+    position: absolute;
+    inset: 0 calc((100% - 100vw) / 2);
+    z-index: 0;
+  }
+  .hero-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: right center;
+    display: block;
+  }
+  .hero-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(90deg, #100e18e6 0%, #100e1899 30%, #100e1833 48%, transparent 65%),
+      linear-gradient(0deg, #100e18 0%, transparent 15%);
+  }
+  @media (min-width: 901px) and (max-width: 1100px) {
+    .hero-grid {
+      min-height: 620px;
+    }
+    .hero-copy {
+      width: min(56%, 640px);
+      padding-top: 52px;
+    }
+    h1 {
+      font-size: clamp(34px, 4vw, 44px);
+    }
+    .hero-media::after {
+      background:
+        linear-gradient(90deg, #100e18f5 0%, #100e18d9 35%, #100e1870 55%, transparent 75%),
+        linear-gradient(0deg, #100e18 0%, transparent 15%);
+    }
+  }
+  @media (max-width: 900px) {
+    .hero {
+      padding-bottom: 38px;
+    }
+    .hero-grid {
+      min-height: 0;
+      display: block;
+    }
+    .hero-copy {
+      width: 100%;
+      padding: 36px 0 24px;
+      max-width: 640px;
+    }
+    h1 {
+      font-size: clamp(34px, 5.5vw, 44px);
+    }
+    .hero-sub {
+      font-size: 25px;
+      max-width: 550px;
+    }
+    .hero-desc {
+      max-width: 600px;
+    }
+    .hero-media {
+      position: relative;
+      inset: auto;
+      width: 100vw;
+      margin-left: calc((100% - 100vw) / 2);
+      aspect-ratio: 4/3;
+    }
+    .hero-media img {
+      height: 100%;
+      object-position: right center;
+    }
+    .hero-media::after {
+      background:
+        linear-gradient(0deg, #100e18 0%, transparent 18%),
+        linear-gradient(180deg, #100e18 0%, transparent 20%);
+    }
+  }
+  @media (max-width: 480px) {
+    .cta-row {
+      flex-direction: column;
+      align-items: stretch;
+    }
+    .hero-copy {
+      padding-top: 28px;
+    }
+    .hero-desc {
+      font-size: 16px;
+    }
+    .hero-sub {
+      font-size: 24px;
+    }
+  }
+</style>

@@ -1,0 +1,22 @@
+---
+interface Props {
+  id: string;
+  label: string;
+  required?: boolean;
+  error?: string;
+}
+const { id, label, required = false, error } = Astro.props;
+---
+
+<div class="field" data-field={id}>
+  <label for={id}>
+    {label}
+    {required && ' *'}
+  </label>
+  <slot />
+  {error && (
+    <span class="error-text" id={`${id}-error`} hidden>
+      {error}
+    </span>
+  )}
+</div>

@@ -1,0 +1,11 @@
+---
+interface Props {
+  goal?: 'trial' | 'consultation' | 'question';
+  secondary?: boolean;
+}
+const { goal = 'trial', secondary = false } = Astro.props;
+---
+
+<a href="#contact" class:list={['btn', secondary ? 'secondary' : 'primary']} data-goal={goal}>
+  <slot />
+</a>

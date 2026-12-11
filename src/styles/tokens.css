@@ -1,0 +1,23 @@
+:root {
+  color-scheme: dark;
+  --bg: #100e18;
+  --surface: #171323;
+  --raised: #24192f;
+  --text: #f5f5f8;
+  --muted: #c9c4d2;
+  --accent: #d39af4;
+  --hover: #ddd0ff;
+  --on: #161322;
+  --border: #78658e;
+  --line: #41334e;
+  --error: #ffb4ab;
+  --success: #8de1b0;
+  --warning: #f3cc85;
+  --heading-font: Montserrat, Arial, sans-serif;
+  --body-font: Manrope, Arial, sans-serif;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --radius: 8px;
+  --panel-radius: 14px;
+  --press-duration: 95ms;
+  --primary: linear-gradient(110deg, #c4b5fd, #d397f2);
+}

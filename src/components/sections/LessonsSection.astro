@@ -1,0 +1,44 @@
+---
+import type { Messages } from '../../i18n';
+import { services } from '../../data/site';
+import SectionHeading from '../ui/SectionHeading.astro';
+import ServiceCard from '../ui/ServiceCard.astro';
+interface Props {
+  text: Messages;
+}
+const { text } = Astro.props;
+---
+
+<section class="section" id="lessons">
+  <div class="wrap">
+    <SectionHeading {...text.lessons} />
+    <div class="services">
+      {services.map((id, i) => (
+        <ServiceCard
+          {id}
+          index={i}
+          title={text.lessons.titles[i]!}
+          description={text.lessons.descriptions[i]!}
+          action={text.cta.discuss}
+        />
+      ))}
+    </div>
+  </div>
+</section>
+<style>
+  .services {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+  }
+  @media (max-width: 1100px) {
+    .services {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (max-width: 767px) {
+    .services {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+</style>

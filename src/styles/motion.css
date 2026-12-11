@@ -1,0 +1,98 @@
+html {
+  scroll-behavior: smooth;
+}
+.is-pressed {
+  transform: translateY(3px) scale(0.985) !important;
+  filter: brightness(0.88) !important;
+  transition:
+    transform var(--press-duration),
+    filter var(--press-duration) !important;
+}
+.service:has(.is-pressed) {
+  transform: translateY(5px);
+}
+.service:has(.is-pressed) .is-pressed {
+  transform: none !important;
+  filter: none !important;
+}
+.note-trail {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 30;
+  overflow: hidden;
+}
+.trail-note {
+  position: absolute;
+  opacity: 0;
+  pointer-events: none;
+  font:
+    24px/1 Arial,
+    sans-serif;
+  color: #f5bcff;
+  text-shadow: 0 0 9px #dc8aff;
+}
+.floating-contact.is-playing .floating-contact-trigger {
+  animation: contact-disc-shake 640ms ease-in-out both;
+}
+@keyframes contact-disc-shake {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  15% {
+    transform: translateX(-3px) rotate(-8deg);
+  }
+  30% {
+    transform: translateX(3px) rotate(8deg);
+  }
+  45% {
+    transform: translateX(-3px) rotate(-6deg);
+  }
+  60% {
+    transform: translateX(3px) rotate(6deg);
+  }
+  75% {
+    transform: translateX(-2px) rotate(-3deg);
+  }
+  90% {
+    transform: translateX(1px) rotate(2deg);
+  }
+}
+.motion-off {
+  scroll-behavior: auto;
+}
+.motion-off * {
+  animation: none !important;
+  transition: none !important;
+}
+.motion-off .is-pressed,
+.motion-off .service:has(.is-pressed),
+.motion-off .service:hover img {
+  transform: none !important;
+  filter: none !important;
+}
+.motion-off .note-trail {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+  .is-pressed,
+  .service:has(.is-pressed),
+  .service:hover img {
+    transform: none !important;
+    filter: none !important;
+  }
+  .note-trail {
+    display: none;
+  }
+}

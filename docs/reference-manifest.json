@@ -1,0 +1,124 @@
+{
+  "checkedOn": "2026-12-10",
+  "sourceDirectory": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs",
+  "snapshotDirectory": "docs/reference",
+  "files": [
+    {
+      "name": "COMPETITOR_RESEARCH.md",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\COMPETITOR_RESEARCH.md",
+      "snapshotPath": "docs/reference/COMPETITOR_RESEARCH.md",
+      "sha256": "1367931304446c7f67c7fcae2a2e39473dd5b7950206bc2bfc898970477ef27d",
+      "bytes": 28448
+    },
+    {
+      "name": "DESIGN_SYSTEM.md",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\DESIGN_SYSTEM.md",
+      "snapshotPath": "docs/reference/DESIGN_SYSTEM.md",
+      "sha256": "3bdd640dea427b7748a53a4255d40df1654a737298fc09078fc16691fef0d204",
+      "bytes": 105403,
+      "sourceSha256": "c237384db7eecedd575122d9da15d80850b3cb678a609e3073e01e1740a859a3",
+      "sourceBytes": 105437,
+      "revisedOn": "2026-12-11",
+      "revisionNote": "Editorial wording updates to illustration descriptions for repository publication. Source hash retained separately; design decisions unchanged."
+    },
+    {
+      "name": "EDITORIAL_PULSE.html",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\EDITORIAL_PULSE.html",
+      "snapshotPath": "docs/reference/EDITORIAL_PULSE.html",
+      "sha256": "3007399b7f8ed43df091d8c2f26f922dc83219d8ad07a7c0d4413c4816888cb4",
+      "bytes": 3002983
+    },
+    {
+      "name": "PROJECT_BRIEF.md",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\PROJECT_BRIEF.md",
+      "snapshotPath": "docs/reference/PROJECT_BRIEF.md",
+      "sha256": "8bc613aa83a3032b77d54866704a0446088d039fb6ad30f429a48e7e609ab5c0",
+      "bytes": 43016
+    },
+    {
+      "name": "REQUIREMENTS.md",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\REQUIREMENTS.md",
+      "snapshotPath": "docs/reference/REQUIREMENTS.md",
+      "sha256": "0a58467a58bbe9e8a467df77fc26d3480a0d0860f81274dcf0d36bc15f21b60d",
+      "bytes": 55584
+    },
+    {
+      "name": "SITEMAP.md",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\SITEMAP.md",
+      "snapshotPath": "docs/reference/SITEMAP.md",
+      "sha256": "9bb152b84dfd7e1bbad577f86408319795b83ffba4978713edcbdeecae877b07",
+      "bytes": 34336
+    },
+    {
+      "name": "USER_FLOWS.md",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\USER_FLOWS.md",
+      "snapshotPath": "docs/reference/USER_FLOWS.md",
+      "sha256": "2184152ff5565347c799921cf5de899265f3bf18c08b1dbbd5a3db1376248cbd",
+      "bytes": 42806
+    },
+    {
+      "name": "WIREFRAMES.md",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\WIREFRAMES.md",
+      "snapshotPath": "docs/reference/WIREFRAMES.md",
+      "sha256": "7888577aa87e21818b4f889e1d6d32ba62d54d35596c55c071461613ba1d3cb2",
+      "bytes": 29455
+    }
+  ],
+  "assets": [
+    {
+      "name": "editorial-pulse-approved.png",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\mockups\\editorial-pulse-approved.png",
+      "snapshotPath": "docs/reference/mockups/editorial-pulse-approved.png",
+      "sha256": "6822f029823816d10accc42d4e3c0d3ff25dce7bfffed574d518a858e715238a",
+      "bytes": 2468824
+    },
+    {
+      "name": "desktop-1440.png",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\wireframes\\desktop-1440.png",
+      "snapshotPath": "docs/reference/wireframes/desktop-1440.png",
+      "sha256": "2b8505f66ff3e0359423115ea018c2d63ca6c93b1088b94538317cd261924ac1",
+      "bytes": 350721
+    },
+    {
+      "name": "desktop-1440.svg",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\wireframes\\desktop-1440.svg",
+      "snapshotPath": "docs/reference/wireframes/desktop-1440.svg",
+      "sha256": "e95d4c376e8b93f925d3818916fcce258c7edd7aa1b6261fb49437179b74ee29",
+      "bytes": 25262
+    },
+    {
+      "name": "interaction-states.png",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\wireframes\\interaction-states.png",
+      "snapshotPath": "docs/reference/wireframes/interaction-states.png",
+      "sha256": "b94664b618b0d7897c8940ee5c52b5fbec4029e8423174035806c2af03b2ab4d",
+      "bytes": 167632
+    },
+    {
+      "name": "interaction-states.svg",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\wireframes\\interaction-states.svg",
+      "snapshotPath": "docs/reference/wireframes/interaction-states.svg",
+      "sha256": "d781e61dc2e4685d46260e9a5d073f412f535d27e205ba8721e39af9470cd7ab",
+      "bytes": 19489
+    },
+    {
+      "name": "mobile-375.png",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\wireframes\\mobile-375.png",
+      "snapshotPath": "docs/reference/wireframes/mobile-375.png",
+      "sha256": "a5afbceb5b9efa1fbf48e7b30270165d8a41107149c140eb59cbf9f3c5ab36a2",
+      "bytes": 273995
+    },
+    {
+      "name": "mobile-375.svg",
+      "path": "C:\\Users\\Daria\\Documents\\Daria\\Web_dev_projects\\MusicTeacherWebsite\\docs\\wireframes\\mobile-375.svg",
+      "snapshotPath": "docs/reference/wireframes/mobile-375.svg",
+      "sha256": "ed4c147fd7186d47a8838dfdea1f66e0aab4b90186e437001a589a5979102baa",
+      "bytes": 25502
+    }
+  ],
+  "omittedArchives": [
+    {
+      "name": "WIREFRAMES.zip",
+      "reason": "Extracted wireframes are included; the duplicate archive remains in the source directory."
+    }
+  ]
+}
